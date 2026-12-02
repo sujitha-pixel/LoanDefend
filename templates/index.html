@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LoanDefend - Loan Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h1 {
+            color: #0879b9;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #0879b9;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #055580;
+        }
+
+        h3 {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>LoanDefend</h1>
+    <h3>Intelligent Loan Sanction Prediction</h3>
+
+    <form action="/predict" method="POST">
+
+        <select name="Gender" required>
+            <option value="">Select Gender</option>
+            <option value="0">Female</option>
+            <option value="1">Male</option>
+        </select>
+
+        <select name="Married" required>
+            <option value="">Married?</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <select name="Dependents" required>
+            <option value="">Dependents</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3+</option>
+        </select>
+
+        <select name="Education" required>
+            <option value="">Education</option>
+            <option value="0">Graduate</option>
+            <option value="1">Not Graduate</option>
+        </select>
+
+        <select name="Self_Employed" required>
+            <option value="">Self Employed?</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <input type="number" name="ApplicantIncome"
+        placeholder="Applicant Income" min="0" required>
+
+        <input type="number" name="CoapplicantIncome"
+        placeholder="Coapplicant Income" min="0" required>
+
+        <input type="number" name="LoanAmount"
+        placeholder="Loan Amount" min="0.01" step="any" required>
+
+        <input type="number" name="Loan_Amount_Term"
+        placeholder="Loan Amount Term (Months)" min="1" required>
+
+        <select name="Credit_History" required>
+            <option value="">Credit History</option>
+            <option value="1">Good</option>
+            <option value="0">Bad</option>
+        </select>
+
+        <select name="Property_Area" required>
+            <option value="">Property Area</option>
+            <option value="0">Rural</option>
+            <option value="1">Semiurban</option>
+            <option value="2">Urban</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Predict Loan Status</button>
+
+    </form>
+
+    {% if prediction %}
+        <h3>{{ prediction }}</h3>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
